@@ -1,3 +1,4 @@
+import { getIO } from "../config/socket";
 import {
   createShipment,
   findAllShipments,
@@ -36,6 +37,8 @@ export const getShipment = async (id: string) => {
   return shipment;
 };
 
+
+
 export const editShipmentStatus = async (
   id: string,
   status:
@@ -48,5 +51,12 @@ export const editShipmentStatus = async (
 ) => {
   await getShipment(id);
 
-  return updateShipmentStatus(id, status);
+  const updatedShipment = await updateShipmentStatus(id, status);
+
+  getIO().emit("shipment_status_changed", {
+    shipmentId: updatedShipment.id,
+    status: updatedShipment.status,
+  });
+
+  return updatedShipment;
 };
