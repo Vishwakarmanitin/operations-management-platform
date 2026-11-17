@@ -132,6 +132,12 @@ def analyze_sales():
             }
         }), 200
 
+    except pd.errors.EmptyDataError:
+        return jsonify({
+            "success": False,
+            "message": "CSV file is empty or contains no column headers"
+        }), 400
+
     except Exception as error:
         app.logger.exception("Sales analysis failed")
         return jsonify({

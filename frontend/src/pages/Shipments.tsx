@@ -1,5 +1,5 @@
 import { io } from "socket.io-client";
-import { useEffect, useState } from "react";
+import { useCallback,useEffect, useState } from "react";
 import { apiRequest } from "../services/api";
 import type { Customer, Shipment, ShipmentStatus } from "../types";
 
@@ -37,23 +37,27 @@ export default function Shipments() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const loadData = async () => {
-    try {
-      setError("");
+  const loadData = useCallback(async () => {
+  try {
+    setError("");
 
-      const [shipmentResponse, customerResponse] = await Promise.all([
-        apiRequest<Shipment[]>("/shipments"),
-        apiRequest<Customer[]>("/customers"),
-      ]);
+    const [shipmentResponse, customerResponse] = await Promise.all([
+      apiRequest<Shipment[]>("/shipments"),
+      apiRequest<Customer[]>("/customers"),
+    ]);
 
-      setShipments(shipmentResponse.data);
-      setCustomers(customerResponse.data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to load data");
-    } finally {
-      setLoading(false);
-    }
-  };
+    setShipments(shipmentResponse.data);
+    setCustomers(customerResponse.data);
+  } catch (err) {
+    setError(err instanceof Error ? err.message : "Unable to load data");
+  } finally {
+    setLoading(false);
+  }
+}, []);
+
+useEffect(() => {
+  void loadData();
+}, [loadData]);
 
   useEffect(() => {
   const socket = io("http://localhost:5000");

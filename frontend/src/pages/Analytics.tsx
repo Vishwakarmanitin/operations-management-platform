@@ -95,7 +95,7 @@ function Analytics() {
         </div>
       </div>
 
-      <form className="customer-form analytics-upload" onSubmit={handleAnalyze}>
+      <form className="analytics-upload" onSubmit={handleAnalyze}>
         <div className="form-group">
           <label htmlFor="sales-file">Upload Sales CSV</label>
           <input
