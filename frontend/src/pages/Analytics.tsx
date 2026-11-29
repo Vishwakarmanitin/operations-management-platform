@@ -55,8 +55,10 @@ function Analytics() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const response = await fetch("http://localhost:5001/analyze", {
-        method: "POST",
+const analyticsUrl =
+  import.meta.env.VITE_ANALYTICS_URL || "http://localhost:5001";
+
+const response = await fetch(`${analyticsUrl}/analyze`, {        method: "POST",
         body: formData,
       });
 

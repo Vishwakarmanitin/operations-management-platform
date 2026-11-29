@@ -60,8 +60,9 @@ useEffect(() => {
 }, [loadData]);
 
   useEffect(() => {
-  const socket = io("http://localhost:5000");
-
+const socket = io(
+  import.meta.env.VITE_SOCKET_URL || "http://localhost:5000"
+);
   socket.on(
     "shipment_status_changed",
     (event: { shipmentId: string; status: ShipmentStatus }) => {
